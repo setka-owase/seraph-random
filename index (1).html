@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종말의 세라프 랜덤 인물</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;600&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 멸망 후의 도시, 흡혈귀의 밤. 짧고 서늘한 문장
+   IDEA: 붉은 달 아래 폐허가 된 도시에 내려온 세라프의 날개, 그리고 한 장의 '소환장'
+   PICTURE: 거대한 핏빛 달, 부러진 빌딩 숲, 그 위로 펼쳐진 여섯 장의 날개, 떠다니는 재
+   COLOUR and TYPE: 칠흑 #0a0708, 핏빛 #c0142f, 귀족의 흰색 #f3ece6, 금빛 테 #c9a45c / Shippori Mincho(終わりのセラフ), Nanum Myeongjo, Cinzel
+   LAYOUT: 한 화면 포스터. 위에 세로 제목띠, 가운데 그림, 아래 소환 버튼과 결과 카드 */
+:root{color-scheme:dark;--bg:#0a0708;--ink:#f3ece6;--soft:#a8969c;--red:#c0142f;--gold:#c9a45c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.stage{position:relative;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;
+  background:radial-gradient(70% 55% at 50% 38%,#4a0b17 0%,#1a0709 55%,#0a0708 100%)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+header{position:relative;z-index:2;text-align:center;padding:clamp(22px,4vw,40px) 16px 0}
+.jp{font:800 clamp(34px,7vw,60px)/1 "Shippori Mincho",serif;letter-spacing:.06em;margin:0;color:var(--ink);text-shadow:0 0 24px #c0142f88,0 2px 0 #000}
+.en{font:600 clamp(11px,1.8vw,14px)/1 "Cinzel",serif;letter-spacing:.5em;color:var(--gold);margin:12px 0 0;padding-left:.5em}
+.rule{width:min(320px,60vw);height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.sub{margin:12px 0 0;color:var(--soft);font-size:15px}
+.art{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;display:block;align-self:center}
+.art svg{display:block;width:100%;height:auto}
+.ash{position:absolute;inset:0;pointer-events:none;z-index:1}
+.ash i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#e8c9c9;opacity:.0}
+.panel{position:relative;z-index:3;padding:0 16px clamp(26px,4vw,44px);text-align:center;margin-top:-40px}
+.go{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 40px;
+  background:linear-gradient(180deg,#d01a37,#8e0b21);color:#fff;text-decoration:none;font:800 19px "Nanum Myeongjo",serif;letter-spacing:.08em;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);box-shadow:0 0 0 1px var(--gold) inset;transition:filter .15s,transform .15s}
+.go:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.go:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.go small{font:600 11px "Cinzel",serif;letter-spacing:.3em;color:#ffd9de}
+.card{margin:22px auto 0;width:min(460px,100%);min-height:118px;padding:18px 20px;border:1px solid #c9a45c55;background:linear-gradient(180deg,#140a0cdd,#0a0708ee);position:relative}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.lbl{font:600 11px "Cinzel",serif;letter-spacing:.35em;color:var(--gold);margin:0}
+.name{font:800 clamp(26px,5vw,36px)/1.15 "Nanum Myeongjo",serif;margin:8px 0 6px;min-height:1.15em;color:var(--ink)}
+.name.spin{color:#d9a7b0;filter:blur(.4px)}
+.open{color:var(--soft);font-size:14px;text-decoration:none;border-bottom:1px solid #a8969c55}
+.open:hover{color:var(--ink)}
+.idle{color:var(--soft);font-size:15px;margin:10px 0 0}
+.foot{margin:14px 0 0;color:#6f5f65;font-size:13px}
+@media (prefers-reduced-motion:no-preference){
+  .moon{animation:breath 6s ease-in-out infinite}@keyframes breath{50%{opacity:.82}}
+  .wing{transform-origin:380px 250px;animation:sway 7s ease-in-out infinite}@keyframes sway{50%{transform:scale(1.015) translateY(-3px)}}
+  .ash i{animation:rise linear infinite}@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.7}100%{transform:translateY(-105vh) translateX(40px);opacity:0}}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header>
+    <h1 class="jp">終わりのセラフ</h1>
+    <p class="en">SERAPH OF THE END</p>
+    <div class="rule"></div>
+    <p class="sub">멸망한 세계의 붉은 밤, 오늘 당신 앞에 나타날 인물은 누구일까요?</p>
+  </header>
+
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 760 420">
+      <defs>
+        <radialGradient id="moon" cx="45%" cy="40%"><stop offset="0" stop-color="#ff6b7c"/><stop offset=".55" stop-color="#c0142f"/><stop offset="1" stop-color="#55061a"/></radialGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#c0142f" stop-opacity=".55"/><stop offset="1" stop-color="#c0142f" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf5ef"/><stop offset="1" stop-color="#8e7f86"/></linearGradient>
+        <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0708" stop-opacity="0"/><stop offset="1" stop-color="#0a0708"/></linearGradient>
+        <path id="feather" d="M0 0 C40 -10 120 -18 190 -6 C130 2 60 8 0 0Z"/>
+      </defs>
+      <circle cx="380" cy="200" r="230" fill="url(#glow)"/>
+      <circle class="moon" cx="380" cy="190" r="128" fill="url(#moon)"/>
+      <circle cx="380" cy="190" r="128" fill="none" stroke="#ff9aa6" stroke-opacity=".3"/>
+      <g class="wing">
+        <g id="lw" fill="url(#fea)">
+          <use href="#feather" transform="translate(370 250) rotate(-152) scale(1.35)"/>
+          <use href="#feather" transform="translate(370 256) rotate(-168) scale(1.5)"/>
+          <use href="#feather" transform="translate(370 262) rotate(-182) scale(1.45)"/>
+          <use href="#feather" transform="translate(370 270) rotate(-196) scale(1.2)" opacity=".85"/>
+          <use href="#feather" transform="translate(370 230) rotate(-138) scale(1.0)" opacity=".9"/>
+          <use href="#feather" transform="translate(370 280) rotate(-210) scale(.95)" opacity=".7"/>
+        </g>
+        <use href="#lw" transform="translate(760 0) scale(-1 1)"/>
+        <path d="M380 205 L388 262 L380 330 L372 262Z" fill="#fbf5ef"/>
+        <path d="M356 252 H404" stroke="#fbf5ef" stroke-width="6" stroke-linecap="square"/>
+        <circle cx="380" cy="252" r="5" fill="#c0142f"/>
+      </g>
+      <g fill="#120709">
+        <path d="M0 420 V300 H40 V250 H70 V292 H96 V214 L120 196 V300 H150 V262 H178 V320 H210 V238 L236 250 V330 H270 V286 H300 V340 H460 V280 H492 V316 H520 V226 L548 240 V300 H580 V258 H612 V310 H640 V206 L668 222 V296 H700 V264 H730 V300 H760 V420Z"/>
+      </g>
+      <g fill="#070405">
+        <path d="M0 420 V340 H60 V318 H92 V352 H140 V330 L166 316 V360 H240 V346 H300 V372 H460 V350 H520 V332 L548 344 V360 H620 V326 H660 V348 H710 V336 H760 V420Z"/>
+      </g>
+      <g stroke="#2a1014" stroke-width="2" fill="none" opacity=".9">
+        <path d="M96 214 L130 190"/><path d="M520 226 L556 200"/><path d="M640 206 L676 186"/>
+      </g>
+      <rect y="300" width="760" height="120" fill="url(#fog)"/>
+    </svg>
+  </div>
+  <div class="ash" id="ash"></div>
+
+  <section class="panel">
+    <a id="go" class="go" href="#" target="_blank" rel="noopener">인물 뽑기 <small>SUMMON</small></a>
+    <div class="card" aria-live="polite">
+      <p class="lbl">TODAY'S FATE</p>
+      <div id="res"><p class="idle">버튼을 누르면 한 명이 뽑히고, 그 인물의 나무위키 문서가 새 탭에서 열려요.</p></div>
+    </div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+
+<script>
+{
+const NAMES=["햐쿠야 유이치로","햐쿠야 미카엘라","히이라기 시노아","사오토메 요이치","키미즈키 시호","산구 미츠바","이치노세 구렌","히이라기 신야","주조 미토","@고시 노리토","@하나요리 사유리","@유키미 시구레","히이라기 쿠레토","@히이라기 텐리","히이라기 마히루","@히이라기 세이시로","@산구 아오이 ~ 三宮葵","페리드 바토리","크로울리 유스포드","@라크스 웰트","@레네 심","@체스 벨","@혼 스쿨드","@사이토 ~ 斉藤","@아슈라마루","@울드 길스","@쿠루루 체페시","@레스트 카를","@키 루크","@나루미 마코토","@이와사키 슈사쿠","@이노우에 리카","@엔도 야요이","@카기야마 타로","@아이하라 아이코","@쿠노스키 에이타"];
+// "이름" → 개별 문서 / "@이름" → 등장인물 문서에서 그 이름 위치 / "@이름 ~ 찾을 글자" → 그 글자 위치
+const LIST_DOC="종말의 세라프/등장인물";
+const enc=p=>p.split("/").map(encodeURIComponent).join("/");
+const parse=l=>{
+  if(l.startsWith("@")){const [a,b]=l.slice(1).split("~").map(s=>s.trim());return {n:a,t:LIST_DOC,f:b||a}}
+  return {n:l,t:l};
+};
+const url=l=>{const p=parse(l);return "https://namu.wiki/w/"+enc(p.t)+(p.f?"#:~:text="+encodeURIComponent(p.f):"")};
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const go=document.getElementById("go"),res=document.getElementById("res");
+document.getElementById("foot").textContent=`${NAMES.length}명의 등장인물 중 한 명`;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let prev=-1,cur=0,timer=null;
+function pick(){let i;do{i=Math.floor(Math.random()*NAMES.length)}while(i===prev);prev=cur=i;go.href=url(NAMES[i])}
+function show(i){
+  const p=parse(NAMES[i]);
+  res.innerHTML=`<div class="name">${esc(p.n)}</div><a class="open" href="${esc(url(NAMES[i]))}" target="_blank" rel="noopener">나무위키 문서 다시 열기 →</a>`;
+}
+go.addEventListener("click",()=>{
+  const chosen=cur;clearInterval(timer);
+  if(reduce){show(chosen);setTimeout(pick,0);return}
+  res.innerHTML=`<div class="name spin" id="sp"></div><span class="open">&nbsp;</span>`;
+  const sp=document.getElementById("sp");let k=0;
+  timer=setInterval(()=>{sp.textContent=parse(NAMES[Math.floor(Math.random()*NAMES.length)]).n;if(++k>12){clearInterval(timer);show(chosen)}},55);
+  setTimeout(pick,0);
+});
+go.addEventListener("auxclick",()=>setTimeout(pick,0));
+pick();
+// 떠다니는 재
+const ash=document.getElementById("ash");
+ash.innerHTML=Array.from({length:26},()=>{const s=1+Math.random()*3;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s"></i>`}).join("");
+}
+</script>
+</body>
+</html>

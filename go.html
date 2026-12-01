@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종말의 세라프 랜덤 인물</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0708;color:#f3ece6;font:16px/1.5 system-ui,sans-serif;text-align:center}
+a{color:#c9a45c}</style></head><body>
+<p id="m">인물을 뽑는 중…</p>
+<script>
+{
+const NAMES=["햐쿠야 유이치로","햐쿠야 미카엘라","히이라기 시노아","사오토메 요이치","키미즈키 시호","산구 미츠바","이치노세 구렌","히이라기 신야","주조 미토","@고시 노리토","@하나요리 사유리","@유키미 시구레","히이라기 쿠레토","@히이라기 텐리","히이라기 마히루","@히이라기 세이시로","@산구 아오이 ~ 三宮葵","페리드 바토리","크로울리 유스포드","@라크스 웰트","@레네 심","@체스 벨","@혼 스쿨드","@사이토 ~ 斉藤","@아슈라마루","@울드 길스","@쿠루루 체페시","@레스트 카를","@키 루크","@나루미 마코토","@이와사키 슈사쿠","@이노우에 리카","@엔도 야요이","@카기야마 타로","@아이하라 아이코","@쿠노스키 에이타"];
+const LIST_DOC="종말의 세라프/등장인물";
+const enc=p=>p.split("/").map(encodeURIComponent).join("/");
+const l=NAMES[Math.floor(Math.random()*NAMES.length)];
+let t=l,f="";
+if(l.startsWith("@")){const [a,b]=l.slice(1).split("~").map(s=>s.trim());t=LIST_DOC;f="#:~:text="+encodeURIComponent(b||a)}
+const u="https://namu.wiki/w/"+enc(t)+f;
+document.getElementById("m").innerHTML='이동하지 않으면 <a id="a">여기를 누르세요</a>';
+document.getElementById("a").href=u;
+location.replace(u);
+}
+</script></body></html>
